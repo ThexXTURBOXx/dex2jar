@@ -23,6 +23,7 @@ public class DexClassVisitor implements DexAnnotationAble {
         this.visitor = dcv;
     }
 
+    @Override
     public DexAnnotationVisitor visitAnnotation(String name, Visibility visibility) {
         if (visitor == null) {
             return null;

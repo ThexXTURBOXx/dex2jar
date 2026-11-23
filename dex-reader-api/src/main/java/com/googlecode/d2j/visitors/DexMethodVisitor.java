@@ -22,6 +22,7 @@ public class DexMethodVisitor implements DexAnnotationAble {
         this.visitor = mv;
     }
 
+    @Override
     public DexAnnotationVisitor visitAnnotation(String name, Visibility visibility) {
         if (visitor == null) {
             return null;

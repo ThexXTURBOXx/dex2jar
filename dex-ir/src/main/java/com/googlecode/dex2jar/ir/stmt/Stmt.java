@@ -47,6 +47,7 @@ public abstract class Stmt {
             return op;
         }
 
+        @Override
         public void setOp(Value op) {
             this.op = op;
         }
@@ -80,10 +81,12 @@ public abstract class Stmt {
             return op2;
         }
 
+        @Override
         public void setOp1(Value op1) {
             this.op1 = op1;
         }
 
+        @Override
         public void setOp2(Value op2) {
             this.op2 = op2;
         }

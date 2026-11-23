@@ -347,6 +347,7 @@ public class InvocationWeaver extends BaseWeaver implements Opcodes {
                 clzName = name;
             }
 
+            @Override
             public MethodVisitor visitMethod(int access, final String name, String desc, String signature,
                                              String[] exceptions) {
 

@@ -13,10 +13,12 @@ public class GotoStmt extends E0Stmt implements JumpStmt {
 
     public LabelStmt target;
 
+    @Override
     public LabelStmt getTarget() {
         return target;
     }
 
+    @Override
     public void setTarget(LabelStmt target) {
         this.target = target;
     }

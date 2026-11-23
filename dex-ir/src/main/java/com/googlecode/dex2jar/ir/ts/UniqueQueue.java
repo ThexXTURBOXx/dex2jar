@@ -34,6 +34,7 @@ public class UniqueQueue<T> extends LinkedList<T> {
         return true;
     }
 
+    @Override
     public T poll() {
         T t = super.poll();
         set.remove(t);

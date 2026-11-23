@@ -25,6 +25,7 @@ public class HeadItem extends BaseItem {
 
     public int fileSize = -1;
 
+    @Override
     public void write(DataOut out) {
         out.uint("magic", 0x0A786564);
 

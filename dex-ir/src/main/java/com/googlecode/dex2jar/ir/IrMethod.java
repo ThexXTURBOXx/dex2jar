@@ -32,6 +32,7 @@ public class IrMethod {
 
     public List<LabelStmt> phiLabels;
 
+    @Override
     public IrMethod clone() {
         IrMethod n = new IrMethod();
         LabelAndLocalMapper mapper = new LabelAndLocalMapper();

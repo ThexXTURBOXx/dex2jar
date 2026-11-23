@@ -28,6 +28,7 @@ public class EncodedArray extends BaseItem implements Comparable<EncodedArray> {
         return values.hashCode();
     }
 
+    @Override
     public int place(int offset) {
         offset += BaseItem.lengthOfUleb128(values.size());
         for (EncodedValue ev : values) {
@@ -36,6 +37,7 @@ public class EncodedArray extends BaseItem implements Comparable<EncodedArray> {
         return offset;
     }
 
+    @Override
     public void write(DataOut out) {
         out.uleb128("size", values.size());
         for (EncodedValue ev : values) {

@@ -11,6 +11,7 @@ public abstract class OpInsn extends Insn {
         this.op = op;
     }
 
+    @Override
     public final boolean isLabel() {
         return true;
     }

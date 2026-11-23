@@ -41,6 +41,7 @@ import com.googlecode.d2j.visitors.DexMethodVisitor;
         return new AnnotationWriter(annItem.annotation.elements, cp);
     }
 
+    @Override
     public void visitEnd() {
         if (dataItem != null && dataItem.getMemberSize() > 0) {
             cp.addClassDataItem(dataItem);

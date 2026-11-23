@@ -25,6 +25,7 @@ public class MapListItem extends BaseItem {
         items.removeIf(i -> i == null || i.items.isEmpty());
     }
 
+    @Override
     public void write(DataOut out) {
         out.begin("map_list");
         out.uint("size", items.size());

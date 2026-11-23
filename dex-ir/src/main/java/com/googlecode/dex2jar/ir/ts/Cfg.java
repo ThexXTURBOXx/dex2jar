@@ -106,9 +106,9 @@ public final class Cfg {
                 return isThrow(op.getOp());
             case E2:
                 return isThrow(op.getOp1()) || isThrow(op.getOp2());
-            default:
             case En:
             case E0:
+            default:
                 throw new RuntimeException();
             }
         } else {

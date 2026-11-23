@@ -24,6 +24,7 @@ public class SunJarSignImpl extends AbstractJarSign {
     /**
      * Write a .RSA file with a digital signature.
      */
+    @Override
     protected void writeSignatureBlock(byte[] signature, OutputStream out) throws IOException {
         /* Code below is equivalent to the following:
         try {

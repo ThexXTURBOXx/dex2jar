@@ -116,6 +116,7 @@ public class SSATransformerTest extends BaseTransformerTest<SSATransformer> {
         assertPhiStmt(L4);
     }
 
+    @Override
     public void transform() {
         super.transform();
         new RemoveLocalFromSSA().transform(method);

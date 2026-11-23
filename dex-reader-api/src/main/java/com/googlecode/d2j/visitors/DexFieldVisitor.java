@@ -40,6 +40,7 @@ public class DexFieldVisitor implements DexAnnotationAble {
         visitor.visitEnd();
     }
 
+    @Override
     public DexAnnotationVisitor visitAnnotation(String name, Visibility visibility) {
         if (visitor == null) {
             return null;

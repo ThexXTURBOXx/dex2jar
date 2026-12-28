@@ -629,6 +629,7 @@ public class Dex2Asm {
 
     public void convertDex(DexFileNode fileNode, ClassVisitorFactory cvf) {
         if (fileNode.clzs != null) {
+            DexConstructorFix.fix(fileNode);
             Map<String, Clz> classes = collectClzInfo(fileNode);
             for (DexClassNode classNode : fileNode.clzs) {
                 convertClass(fileNode, classNode, cvf, classes);

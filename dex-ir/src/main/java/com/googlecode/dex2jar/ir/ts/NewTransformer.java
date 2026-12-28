@@ -102,7 +102,7 @@ public class NewTransformer implements Transformer {
                         NewExpr newExpr = (NewExpr) ie.getOps()[0];
                         if (newExpr != null) {
                             Value[] nOps = Arrays.copyOfRange(orgOps, 1, orgOps.length);
-                            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), ie.getOwner());
+                            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), newExpr.type);
                             method.stmts.insertBefore(p, Stmts.nVoidInvoke(invokeNew));
                             it.remove();
                         }
@@ -155,7 +155,8 @@ public class NewTransformer implements Transformer {
             InvokeExpr ie = findInvokeExpr(obj.invokeStmt);
             Value[] orgOps = ie.getOps();
             Value[] nOps = Arrays.copyOfRange(orgOps, 1, orgOps.length);
-            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), ie.getOwner());
+            String type = ((NewExpr) obj.init.getOp2()).type;
+            InvokeExpr invokeNew = Exprs.nInvokeNew(nOps, ie.getArgs(), type);
             method.stmts.replace(obj.invokeStmt, Stmts.nAssign(obj.local, invokeNew));
         }
     }

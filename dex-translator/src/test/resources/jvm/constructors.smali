@@ -167,3 +167,35 @@
     invoke-direct {v3, v1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
     return-object v0
 .end method
+
+.class public La/Merge;
+.super Ljava/lang/Object;
+.method public static merge(Z)Ljava/lang/String;
+    .registers 3
+    if-eqz p0, :else
+    new-instance v1, La/Mid;
+    invoke-direct {v1}, La/Mid;-><init>()V
+    goto :end
+    :else
+    new-instance v1, La/Root;
+    invoke-direct {v1}, La/Root;-><init>()V
+    :end
+    iget-object v0, v1, La/Root;->text:Ljava/lang/String;
+    return-object v0
+.end method
+
+.class public La/MergeReversed;
+.super Ljava/lang/Object;
+.method public static merge(Z)Ljava/lang/String;
+    .registers 3
+    if-eqz p0, :else
+    new-instance v1, La/Root;
+    invoke-direct {v1}, La/Root;-><init>()V
+    goto :end
+    :else
+    new-instance v1, La/Mid;
+    invoke-direct {v1}, La/Mid;-><init>()V
+    :end
+    iget-object v0, v1, La/Root;->text:Ljava/lang/String;
+    return-object v0
+.end method

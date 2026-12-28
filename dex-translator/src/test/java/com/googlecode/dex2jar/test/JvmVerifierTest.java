@@ -20,6 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -81,6 +82,18 @@ public class JvmVerifierTest {
             assertEquals(0, loader.loadClass("a.Factory").getDeclaredConstructors().length);
             assertTrue(Arrays.stream(loader.loadClass("b.Leaf").getDeclaredConstructors())
                     .allMatch(Constructor::isSynthetic));
+        }
+    }
+
+    @Test
+    public void mergeWithSuperclass() throws Exception {
+        try (URLClassLoader loader = load("constructors.smali")) {
+            log(loader).set(null, "");
+            for (String name : Arrays.asList("a.Merge", "a.MergeReversed")) {
+                java.lang.reflect.Method merge = loader.loadClass(name).getMethod("merge", boolean.class);
+                assertNull(merge.invoke(null, true), name);
+                assertNull(merge.invoke(null, false), name);
+            }
         }
     }
 

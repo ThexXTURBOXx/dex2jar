@@ -43,6 +43,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.Stack;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
@@ -77,6 +79,8 @@ public class Dex2Asm {
 
         public String hexDecodeMethodNamePrefix;
 
+        public Predicate<String> isInterface = desc -> false;
+
         public String buildHexDecodeMethodName(String x) {
             if (hexDecodeMethodNamePrefix == null) {
                 byte[] d = new byte[4];
@@ -91,6 +95,8 @@ public class Dex2Asm {
     protected static class Clz {
 
         public int access;
+
+        public boolean isDefined;
 
         public Clz enclosingClass;
 
@@ -375,6 +381,7 @@ public class Dex2Asm {
         for (DexClassNode classNode : fileNode.clzs) {
             Clz clz = get(classes, classNode.className);
             clz.access = (clz.access & ~ACC_INTERFACE_ABSTRACT) | classNode.access;
+            clz.isDefined = true;
             if (classNode.anns != null) {
                 for (DexAnnotationNode ann : classNode.anns) {
                     if (ann.visibility == Visibility.SYSTEM) {
@@ -563,6 +570,9 @@ public class Dex2Asm {
         if (classNode.methods != null) {
             ClzCtx clzCtx = new ClzCtx();
             clzCtx.classDescriptor = classNode.className;
+            if (version >= Opcodes.V1_8) {
+                clzCtx.isInterface = desc -> isInterface(desc, classNode, classes);
+            }
             for (DexMethodNode methodNode : classNode.methods) {
                 DexFix.fixTooLongStringConstant(methodNode);
                 convertMethod(classNode, methodNode, cv, clzCtx);
@@ -573,6 +583,26 @@ public class Dex2Asm {
             }
         }
         cv.visitEnd();
+    }
+
+    private final Map<String, Boolean> libraryInterfaces = new ConcurrentHashMap<>();
+
+    private boolean isInterface(String desc, DexClassNode caller, Map<String, Clz> classes) {
+        Clz clz = classes.get(desc);
+        if (clz != null && clz.isDefined) {
+            return (clz.access & Opcodes.ACC_INTERFACE) != 0;
+        }
+        if (caller.interfaceNames != null && Arrays.asList(caller.interfaceNames).contains(desc)) {
+            return true;
+        }
+        return libraryInterfaces.computeIfAbsent(desc, key -> {
+            try {
+                return Class.forName(toInternalName(key).replace('/', '.'), false, getClass().getClassLoader())
+                        .isInterface();
+            } catch (ClassNotFoundException | LinkageError e) {
+                return false;
+            }
+        });
     }
 
     private static final String HEX_CLASS_LOCATION = "res/Hex";

@@ -14,6 +14,7 @@ import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -94,6 +95,18 @@ public class JvmVerifierTest {
                 assertNull(merge.invoke(null, true), name);
                 assertNull(merge.invoke(null, false), name);
             }
+        }
+    }
+
+    @Test
+    public void interfaceMethods() throws Exception {
+        try (URLClassLoader loader = load("interface-methods.smali")) {
+            Class<?> circle = loader.loadClass("a.Circle");
+            Object instance = circle.getConstructor().newInstance();
+            assertEquals("private", circle.getMethod("name").invoke(instance));
+            assertEquals("static", circle.getMethod("shape").invoke(null));
+            assertEquals(Comparator.naturalOrder(), circle.getMethod("library").invoke(null));
+            assertNotNull(circle.getMethod("reversed").invoke(instance));
         }
     }
 

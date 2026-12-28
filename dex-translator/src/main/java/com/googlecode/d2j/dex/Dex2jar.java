@@ -106,6 +106,7 @@ public final class Dex2jar {
                         }
 
                         // Then we see whether type2 or any of its parents match
+                        if (parentsOfType1.contains(type2)) return type2;
                         while (parentsByName.containsKey(type2)) {
                             type2 = parentsByName.get(type2);
                             if (parentsOfType1.contains(type2)) return type2;

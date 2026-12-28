@@ -1,6 +1,7 @@
 package com.googlecode.dex2jar.tools;
 
 import com.googlecode.d2j.dex.ClassVisitorFactory;
+import com.googlecode.d2j.dex.DexConstructorFix;
 import com.googlecode.d2j.dex.ExDex2Asm;
 import com.googlecode.d2j.dex.LambadaNameSafeClassAdapter;
 import com.googlecode.d2j.node.DexClassNode;
@@ -130,6 +131,7 @@ public class Dex2jarMultiThreadCmd extends BaseCmd {
             @Override
             public void convertDex(final DexFileNode fileNode, final ClassVisitorFactory cvf) {
                 if (fileNode.clzs != null) {
+                    DexConstructorFix.fix(fileNode);
                     final Map<String, Clz> classes = collectClzInfo(fileNode);
                     final List<Future<?>> results = new ArrayList<>(fileNode.clzs.size());
                     for (final DexClassNode classNode : fileNode.clzs) {

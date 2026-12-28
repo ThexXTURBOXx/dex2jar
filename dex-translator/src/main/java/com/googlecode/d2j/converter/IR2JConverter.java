@@ -837,8 +837,10 @@ public class IR2JConverter implements Opcodes {
             if (ie.vt == VT.INVOKE_NEW) {
                 p = new Proto(p.getParameterTypes(), "V");
             }
-            asm.visitMethodInsn(opcode, toInternal(ie.getOwner()), ie.getName(), p.getDesc(),
-                    opcode == INVOKEINTERFACE);
+            boolean isInterface = opcode == INVOKEINTERFACE
+                    || (opcode == INVOKESTATIC || opcode == INVOKESPECIAL && !"<init>".equals(ie.getName()))
+                    && clzCtx != null && clzCtx.isInterface.test(ie.getOwner());
+            asm.visitMethodInsn(opcode, toInternal(ie.getOwner()), ie.getName(), p.getDesc(), isInterface);
         }
         break;
         case INVOKE_CUSTOM: {
